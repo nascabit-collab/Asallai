@@ -1,0 +1,1296 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bilingual Tourist Medical Triage | ระบบซักประวัติผู้ป่วยนักท่องเที่ยว (มลายู-ไทย)</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Sarabun for crisp Apple-like Thai/Latin readability -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --apple-bg: #F5F5F7;
+      --apple-card: #FFFFFF;
+      --medical-teal: #0D9488;
+      --medical-blue: #007AFF;
+      --apple-green: #34C759;
+      --apple-red: #FF3B30;
+      --apple-orange: #FF9500;
+      --text-primary: #1D1D1F;
+      --text-secondary: #6E6E73;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Sarabun', sans-serif;
+      background-color: var(--apple-bg);
+      color: var(--text-primary);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Apple Glassmorphism Header */
+    .apple-glass {
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+    }
+
+    /* Elevated Soft Luxury Cards */
+    .apple-card {
+      background: var(--apple-card);
+      border-radius: 22px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.03), 0 1px 2px rgba(0, 0, 0, 0.02);
+      border: 1px solid rgba(0, 0, 0, 0.03);
+      transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease;
+    }
+
+    /* Apple Minimalist Inputs */
+    .apple-input {
+      background-color: #F5F5F7;
+      border: 1.5px solid transparent;
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-size: 15px;
+      color: var(--text-primary);
+      transition: all 0.2s ease;
+      width: 100%;
+    }
+    .apple-input:focus {
+      outline: none;
+      background-color: #FFFFFF;
+      border-color: var(--medical-teal);
+      box-shadow: 0 0 0 4px rgba(13, 148, 136, 0.12);
+    }
+
+    /* Segmented Pill Controls */
+    .pill-btn {
+      border-radius: 14px;
+      padding: 10px 16px;
+      font-weight: 500;
+      font-size: 14px;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      border: 1.5px solid #E5E5EA;
+      background: #FFFFFF;
+      color: #3A3A3C;
+      cursor: pointer;
+    }
+    .pill-btn:hover {
+      background: #F5F5F7;
+    }
+    .pill-btn.active-teal {
+      background: #F0FDFA;
+      border-color: #0D9488;
+      color: #0F766E;
+      font-weight: 600;
+      box-shadow: 0 2px 8px rgba(13, 148, 136, 0.15);
+    }
+    .pill-btn.active-red {
+      background: #FFF2F2;
+      border-color: #FF3B30;
+      color: #D70015;
+      font-weight: 600;
+      box-shadow: 0 2px 8px rgba(255, 59, 48, 0.18);
+    }
+    .pill-btn.active-safe {
+      background: #F2FBF4;
+      border-color: #34C759;
+      color: #1E7E34;
+      font-weight: 600;
+    }
+
+    /* Custom Apple Pain Slider */
+    input[type="range"].pain-slider {
+      -webkit-appearance: none;
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: linear-gradient(to right, #34C759 0%, #FFCC00 50%, #FF3B30 100%);
+      outline: none;
+    }
+    input[type="range"].pain-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      border: 3px solid #1D1D1F;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    input[type="range"].pain-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.1);
+    }
+
+    /* Smooth Fade Animation */
+    .fade-in {
+      animation: fadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* A4 Document Print Styling */
+    .a4-sheet {
+      width: 210mm;
+      min-height: 297mm;
+      background: #FFFFFF;
+      margin: 0 auto;
+      padding: 10mm 12mm;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
+      border-radius: 8px;
+      color: #000000;
+      font-family: 'Sarabun', sans-serif;
+      font-size: 11px;
+      line-height: 1.32;
+    }
+
+    @media print {
+      body {
+        background: #FFFFFF !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      #a4PreviewContainer {
+        display: block !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      .a4-sheet {
+        box-shadow: none !important;
+        border-radius: 0 !important;
+        width: 100% !important;
+        min-height: auto !important;
+        padding: 6mm 8mm !important;
+        margin: 0 !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Apple Glass Navigation Bar -->
+  <header class="apple-glass sticky top-0 z-40 no-print">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Brand / Hospital Title -->
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-teal-500 to-emerald-600 flex items-center justify-center text-white shadow-sm shrink-0">
+          <!-- Minimalist Medical Cross SVG -->
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="font-semibold text-gray-900 tracking-tight text-sm sm:text-base">MedTriage MY-TH</span>
+            <span class="hidden md:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-teal-50 text-teal-700 border border-teal-200/60">
+              Hospital Edition
+            </span>
+          </div>
+          <p class="text-[11px] text-gray-500 hidden sm:block">ระบบซักประวัติผู้ป่วยนักท่องเที่ยวมาเลเซีย • หาดใหญ่ • เบตง • ภูเก็ต • กรุงเทพฯ</p>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="flex items-center gap-2">
+        <button onclick="fillDemoData()" type="button" class="px-3 py-2 rounded-xl text-xs font-medium bg-gray-100 hover:bg-gray-200 text-gray-700 transition flex items-center gap-1.5" title="กรอกข้อมูลตัวอย่างอัตโนมัติเพื่อทดสอบ">
+          <svg class="w-3.5 h-3.5 text-teal-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+          </svg>
+          <span>Demo Fill</span>
+        </button>
+
+        <button id="toggleViewBtn" onclick="toggleViewMode()" type="button" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-gray-900 hover:bg-gray-800 text-white transition shadow-sm flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+          </svg>
+          <span id="toggleViewLabel">ดูใบซักประวัติ A4</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Real-Time Critical Alert Banner (Appears automatically if Red Flag / Drug Allergy is triggered) -->
+  <div id="criticalBanner" class="hidden no-print bg-red-600 text-white px-4 py-2.5 shadow-md transition-all">
+    <div class="max-w-4xl mx-auto flex items-center justify-between gap-3 text-xs sm:text-sm">
+      <div class="flex items-center gap-2.5 font-medium">
+        <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white text-red-600 font-bold text-xs animate-pulse">!</span>
+        <span id="criticalBannerText">แจ้งเตือนคัดกรองเร่งด่วน (Red Triage Alert): พบข้อมูลสำคัญทางการแพทย์</span>
+      </div>
+      <span class="text-[11px] uppercase tracking-wider bg-red-800/60 px-2.5 py-1 rounded-lg font-semibold shrink-0">Urgent Triage</span>
+    </div>
+  </div>
+
+  <!-- MAIN INTERACTIVE FORM VIEW -->
+  <main id="formContainer" class="flex-1 max-w-3xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 no-print">
+    
+    <!-- Hospital Selector & Subtitle -->
+    <div class="mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white/70 p-4 rounded-2xl border border-gray-200/60">
+      <div>
+        <h1 class="text-lg sm:text-xl font-semibold text-gray-900 tracking-tight">Borang Saringan Pesakit Pelancong</h1>
+        <p class="text-xs sm:text-sm text-gray-500">แบบคัดกรองและซักประวัติผู้ป่วยนักท่องเที่ยว (20 ข้อมาตรฐาน)</p>
+      </div>
+      <div class="sm:w-64">
+        <label class="block text-[11px] font-medium text-gray-400 uppercase tracking-wider mb-1">หน่วยบริการ / Hospital Branch</label>
+        <select id="hospitalSelect" onchange="updateA4Preview()" class="w-full bg-white border border-gray-200 rounded-xl px-3 py-2 text-xs font-medium text-gray-800 focus:outline-none focus:border-teal-600">
+          <option value="โรงพยาบาลหาดใหญ่ (Hat Yai Hospital)">โรงพยาบาลหาดใหญ่ (Hat Yai Hospital)</option>
+          <option value="โรงพยาบาลเบตง (Betong Hospital)">โรงพยาบาลเบตง (Betong Hospital)</option>
+          <option value="โรงพยาบาลนราธิวาสราชนครินทร์ (Naradhiwas Hospital)">โรงพยาบาลนราธิวาสราชนครินทร์</option>
+          <option value="โรงพยาบาลปัตตานี (Pattani Hospital)">โรงพยาบาลปัตตานี (Pattani Hospital)</option>
+          <option value="โรงพยาบาลศูนย์ยะลา (Yala Regional Hospital)">โรงพยาบาลศูนย์ยะลา (Yala Hospital)</option>
+          <option value="โรงพยาบาลกรุงเทพภูเก็ต (Bangkok Hospital Phuket)">โรงพยาบาลกรุงเทพภูเก็ต (เอกชน)</option>
+          <option value="โรงพยาบาลกระบี่ (Krabi Hospital)">โรงพยาบาลกระบี่ (Krabi Hospital)</option>
+          <option value="โรงพยาบาลมหาราชนครเชียงใหม่ (Chiang Mai)">โรงพยาบาลมหาราชนครเชียงใหม่</option>
+          <option value="โรงพยาบาลบำรุงราษฎร์ กรุงเทพฯ (Bumrungrad)">โรงพยาบาลบำรุงราษฎร์ กรุงเทพฯ (เอกชน)</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Apple 4-Stage Segmented Progress Indicator -->
+    <div class="mb-7">
+      <div class="grid grid-cols-4 gap-2 mb-2.5">
+        <button type="button" onclick="goToStep(1)" class="text-left group focus:outline-none">
+          <div id="prog-bar-1" class="h-1.5 rounded-full bg-teal-600 transition-all duration-300"></div>
+          <p id="prog-label-1" class="mt-1.5 text-[11px] sm:text-xs font-semibold text-teal-700 truncate">1. Maklumat Pesakit</p>
+          <p class="text-[10px] text-gray-400 hidden sm:block">ข้อมูลผู้ป่วย (ข้อ 1-6)</p>
+        </button>
+        <button type="button" onclick="goToStep(2)" class="text-left group focus:outline-none">
+          <div id="prog-bar-2" class="h-1.5 rounded-full bg-gray-200 transition-all duration-300"></div>
+          <p id="prog-label-2" class="mt-1.5 text-[11px] sm:text-xs font-medium text-gray-400 truncate">2. Aduan Utama</p>
+          <p class="text-[10px] text-gray-400 hidden sm:block">อาการสำคัญ (ข้อ 7-12)</p>
+        </button>
+        <button type="button" onclick="goToStep(3)" class="text-left group focus:outline-none">
+          <div id="prog-bar-3" class="h-1.5 rounded-full bg-gray-200 transition-all duration-300"></div>
+          <p id="prog-label-3" class="mt-1.5 text-[11px] sm:text-xs font-medium text-gray-400 truncate">3. Alahan & Ubat</p>
+          <p class="text-[10px] text-gray-400 hidden sm:block">แพ้ยา/โรคประจำตัว (ข้อ 13-18)</p>
+        </button>
+        <button type="button" onclick="goToStep(4)" class="text-left group focus:outline-none">
+          <div id="prog-bar-4" class="h-1.5 rounded-full bg-gray-200 transition-all duration-300"></div>
+          <p id="prog-label-4" class="mt-1.5 text-[11px] sm:text-xs font-medium text-gray-400 truncate">4. Risiko & PDPA</p>
+          <p class="text-[10px] text-gray-400 hidden sm:block">ความเสี่ยง/ยืนยัน (ข้อ 19-20)</p>
+        </button>
+      </div>
+    </div>
+
+    <!-- ==================== STAGE 1: Q1 - Q6 ==================== -->
+    <section id="step-1" class="space-y-4 fade-in">
+      <div class="flex items-center justify-between px-1">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-wider text-teal-600">Bahagian 1 • หมวดที่ 1</span>
+          <h2 class="text-lg font-semibold text-gray-900">Maklumat Pengenalan & Kecemasan <span class="text-gray-400 font-normal text-sm">/ ข้อมูลระบุตัวตน</span></h2>
+        </div>
+        <span class="text-xs font-medium text-gray-400 bg-white px-3 py-1 rounded-full border border-gray-100">ข้อ 1 - 6</span>
+      </div>
+
+      <!-- Q1 -->
+      <div class="apple-card p-5 sm:p-6">
+        <div class="flex items-start justify-between gap-2 mb-3">
+          <div>
+            <span class="inline-block text-xs font-bold text-teal-600 mb-0.5">Soalan 1 / ข้อ 1</span>
+            <h3 class="text-base font-semibold text-gray-900">Nama penuh (seperti dalam pasport) dan jantina anda?</h3>
+            <p class="text-xs text-gray-500 mt-0.5">ชื่อ-นามสกุล (ตามหนังสือเดินทาง) และเพศของท่าน</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-3">
+          <div class="sm:col-span-2">
+            <input type="text" id="q1_name" placeholder="Contoh: Ahmad Bin Ismail" class="apple-input" oninput="syncData()">
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" onclick="setPill('q1_gender', 'Lelaki / ชาย', this, 'active-teal')" class="pill-btn q1_gender-btn">Lelaki<br><span class="text-[11px] opacity-75">ชาย</span></button>
+            <button type="button" onclick="setPill('q1_gender', 'Perempuan / หญิง', this, 'active-teal')" class="pill-btn q1_gender-btn">Perempuan<br><span class="text-[11px] opacity-75">หญิง</span></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q2 -->
+      <div class="apple-card p-5 sm:p-6">
+        <span class="inline-block text-xs font-bold text-teal-600 mb-0.5">Soalan 2 / ข้อ 2</span>
+        <h3 class="text-base font-semibold text-gray-900">Tarikh lahir dan umur anda?</h3>
+        <p class="text-xs text-gray-500 mt-0.5">วันเดือนปีเกิด และอายุ (ปี)</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-3">
+          <div>
+            <label class="block text-[11px] text-gray-400 mb-1">Tarikh Lahir / วันเกิด</label>
+            <input type="date" id="q2_dob" class="apple-input" onchange="calculateAge()">
+          </div>
+          <div>
+            <label class="block text-[11px] text-gray-400 mb-1">Umur (Tahun) / อายุ (ปี)</label>
+            <input type="number" id="q2_age" placeholder="เช่น 34" class="apple-input" oninput="syncData()">
+          </div>
+        </div>
+      </div>
+
+      <!-- Q3 -->
+      <div class="apple-card p-5 sm:p-6">
+        <span class="inline-block text-xs font-bold text-teal-600 mb-0.5">Soalan 3 / ข้อ 3</span>
+        <h3 class="text-base font-semibold text-gray-900">Nombor pasport dan kewarganegaraan anda?</h3>
+        <p class="text-xs text-gray-500 mt-0.5">หมายเลขหนังสือเดินทาง (Passport No.) และสัญชาติ</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-3">
+          <input type="text" id="q3_passport" placeholder="No. Pasport (เช่น A54892011)" class="apple-input uppercase" oninput="syncData()">
+          <input type="text" id="q3_nationality" value="Malaysia (มาเลเซีย)" class="apple-input" oninput="syncData()">
+        </div>
+      </div>
+
+      <!-- Q4 -->
+      <div class="apple-card p-5 sm:p-6">
+        <span class="inline-block text-xs font-bold text-teal-600 mb-0.5">Soalan 4 / ข้อ 4</span>
+        <h3 class="text-base font-semibold text-gray-900">Nombor telefon yang boleh dihubungi di Thailand / WhatsApp?</h3>
+        <p class="text-xs text-gray-500 mt-0.5">เบอร์โทรศัพท์ที่ติดต่อได้ในไทย หรือเบอร์ WhatsApp</p>
+        <div class="mt-3">
+          <input type="tel" id="q4_phone" placeholder="+60 12-345 6789 หรือ +66 81-234 5678" class="apple-input" oninput="syncData()">
+        </div>
+      </div>
+
+      <!-- Q5 -->
+      <div class="apple-card p-5 sm:p-6">
+        <span class="inline-block text-xs font-bold text-teal-600 mb-0.5">Soalan 5 / ข้อ 5</span>
+        <h3 class="text-base font-semibold text-gray-900">Nama dan nombor telefon waris / ketua rombongan untuk kecemasan?</h3>
+        <p class="text-xs text-gray-500 mt-0.5">ชื่อและเบอร์โทรผู้ติดต่อฉุกเฉิน (ญาติ / หัวหน้าทัวร์)</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-3">
+          <input type="text" id="q5_em_name" placeholder="Nama Waris / ชื่อผู้ติดต่อฉุกเฉิน" class="apple-input" oninput="syncData()">
+          <input type="tel" id="q5_em_phone" placeholder="No. Telefon / เบอร์โทรติดต่อ" class="apple-input" oninput="syncData()">
+        </div>
+      </div>
+
+      <!-- Q6 -->
+      <div class="apple-card p-5 sm:p-6">
+        <span class="inline-block text-xs font-bold text-teal-600 mb-0.5">Soalan 6 / ข้อ 6</span>
+        <h3 class="text-base font-semibold text-gray-900">Adakah anda mempunyai insurans perjalanan? (Nyatakan nama syarikat)</h3>
+        <p class="text-xs text-gray-500 mt-0.5">ท่านมีประกันการเดินทางหรือไม่? (โปรดระบุชื่อบริษัทประกัน)</p>
+        <div class="grid grid-cols-2 gap-2.5 mt-3">
+          <button type="button" onclick="toggleConditional('q6_ins', 'Tiada / ไม่มี', false, this, 'active-teal')" class="pill-btn q6_ins-btn">Tiada <span class="text-xs opacity-75">/ ไม่มี</span></button>
+          <button type="button" onclick="toggleConditional('q6_ins', 'Ada / มี', true, this, 'active-teal')" class="pill-btn q6_ins-btn">Ada <span class="text-xs opacity-75">/ มีประกัน</span></button>
+        </div>
+        <div id="q6_ins_detail_box" class="hidden mt-3">
+          <input type="text" id="q6_ins_company" placeholder="Nama Syarikat Insurans (เช่น AIA, Etiqa, Allianz, Tune Protect)" class="apple-input" oninput="syncData()">
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== STAGE 2: Q7 - Q12 ==================== -->
+    <section id="step-2" class="hidden space-y-4 fade-in">
+      <div class="flex items-center justify-between px-1">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-wider text-teal-600">Bahagian 2 • หมวดที่ 2</span>
+          <h2 class="text-lg font-semibold text-gray-900">Aduan Utama & Tahap Kecemasan <span class="text-gray-400 font-normal text-sm">/ อาการสำคัญ</span></h2>
+        </div>
+        <span class="text-xs font-medium text-gray-400 bg-white px-3 py-1 rounded-full border border-gray-100">ข้อ 7 - 12</span>
+      </div>
+
+      <!-- Q7 -->
+      <div class="apple-card p-5 sm:p-6">
+        <span class="inline-block text-xs font-bold text-teal-600 mb-0.5">Soalan 7 / ข้อ 7</span>
+        <h3 class="text-base font-semibold text-gray-900">Apakah simptom utama yang menyebabkan anda datang ke hospital hari ini?</h3>
+        <p class="text-xs text-gray-500 mt-0.5">อาการสำคัญที่ทำให้ท่านมาโรงพยาบาลวันนี้คืออะไร? (เลือกหรือพิมพ์เพิ่มเติม)</p>
+        <div class="flex flex-wrap gap-2 mt-3" id="q7_chips">
+          <button type="button" onclick="toggleChip('q7_symptom', 'Demam / ไข้', this)" class="pill-btn text-xs">Demam / ไข้</button>
+          <button type="button" onclick="toggleChip('q7_symptom', 'Sakit perut / ปวดท้อง', this)" class="pill-btn text-xs">Sakit perut / ปวดท้อง</button>
+          <button type="button" onclick="toggleChip('q7_symptom', 'Cirit-birit / ท้องเสีย', this)" class="pill-btn text-xs">Cirit-birit / ท้องเสีย</button>
+          <button type="button" onclick="toggleChip('q7_symptom', 'Kemalangan / อุบัติเหตุ', this)" class="pill-btn text-xs">Kemalangan / อุบัติเหตุ</button>
+          <button type="button" onclick="toggleChip('q7_symptom', 'Sakit dada / เจ็บหน้าอก', this)" class="pill-btn text-xs">Sakit dada / เจ็บหน้าอก</button>
+          <button type="button" onclick="toggleChip('q7_symptom', 'Batuk & Selesema / ไอ-หวัด', this)" class="pill-btn text-xs">Batuk & Selesema / ไอ-หวัด</button>
+        </div>
+        <input type="text" id="q7_other" placeholder="Nyatakan simptom lain / พิมพ์รายละเอียดอาการเพิ่มเติม..." class="apple-input mt-3" oninput="syncData()">
+      </div>
+
+      <!-- Q8 -->
+      <div class="apple-card p-5 sm:p-6">
+        <span class="inline-block text-xs font-bold text-teal-600 mb-0.5">Soalan 8 / ข้อ 8</span>
+        <h3 class="text-base font-semibold text-gray-900">Bilakah simptom ini bermula? (Berapa jam / hari yang lalu?)</h3>
+        <p class="text-xs text-gray-500 mt-0.5">อาการดังกล่าวเริ่มเป็นตั้งแต่เมื่อไหร่? (กี่ชั่วโมง หรือ กี่วัน)</p>
+        <div class="grid grid-cols-3 sm:grid-cols-4 gap-2 mt-3">
+          <button type="button" onclick="setQuickDuration('1-3 Jam / 1-3 ชั่วโมง', this)" class="pill-btn text-xs q8-btn">1-3 Jam<br><span class="opacity-70">1-3 ชม.</span></button>
+          <button type="button" onclick="setQuickDuration('Hari ini / วันนี้', this)" class="pill-btn text-xs q8-btn">Hari ini<br><span class="opacity-70">วันนี้</span></button>
+          <button type="button" onclick="setQuickDuration('1-2 Hari / 1-2 วัน', this)" class="pill-btn text-xs q8-btn">1-2 Hari<br><span class="opacity-70">1-2 วัน</span></button>
+          <button type="button" onclick="setQuickDuration('> 3 Hari / มากกว่า 3 วัน', this)" class="pill-btn text-xs q8-btn">&gt; 3 Hari<br><span class="opacity-70">เกิน 3 วัน</span></button>
+        </div>
+        <input type="text" id="q8_duration" placeholder="หรือระบุเวลาที่ชัดเจน เช่น 5 ชั่วโมงที่แล้ว / 2 วันที่แล้ว" class="apple-input mt-3" oninput="syncData()">
+      </div>
+
+      <!-- Q9 -->
+      <div class="apple-card p-5 sm:p-6">
+        <div class="flex items-center justify-between">
+          <div>
+            <span class="inline-block text-xs font-bold text-teal-600 mb-0.5">Soalan 9 / ข้อ 9</span>
+            <h3 class="text-base font-semibold text-gray-900">Tahap kesakitan anda sekarang? (0 - 10)</h3>
+            <p class="text-xs text-gray-500 mt-0.5">ระดับความเจ็บปวด (0 = ไม่ปวดเลย, 10 = ปวดมากที่สุด)</p>
+          </div>
+          <div id="painBadge" class="w-12 h-12 rounded-2xl bg-emerald-50 border border-emerald-200 flex flex-col items-center justify-center text-emerald-700 font-bold text-lg">
+            0
+          </div>
+        </div>
+        <div class="mt-4 px-1">
+          <input type="range" id="q9_pain" min="0" max="10" value="0" class="pain-slider" oninput="updatePainScore(this.value)">
+          <div class="flex justify-between text-[11px] text-gray-400 mt-2 font-medium">
+            <span>0 • Tiada sakit (ไม่ปวด)</span>
+            <span>5 • Sederhana (ปานกลาง)</span>
+            <span>10 • Sangat sakit (ปวดรุนแรง)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q10: CRITICAL RED FLAG -->
+      <div class="apple-card p-5 sm:p-6 border-l-4 border-l-red-500">
+        <div class="flex items-center gap-2 mb-1">
+          <span class="text-xs font-bold text-red-600">Soalan 10 / ข้อ 10 • TANDA BAHAYA (สัญญาณอันตราย)</span>
+        </div>
+        <h3 class="text-base font-semibold text-gray-900">Adakah anda mengalami tanda bahaya ini?</h3>
+        <p class="text-xs text-gray-500 mt-0.5">ท่านมีอาการสัญญาณอันตรายเหล่านี้หรือไม่? (เจ็บแน่นหน้าอก, หายใจลำบาก, หน้ามืดจะหมดสติ, เลือดออกไม่หยุด)</p>
+        
+        <div class="grid grid-cols-2 gap-2.5 mt-3">
+          <button type="button" onclick="setRedFlag('Tiada / ไม่มี', false, this)" class="pill-btn q10-btn">Tiada <span class="text-xs opacity-75">/ ไม่มีอาการเหล่านี้</span></button>
+          <button type="button" onclick="setRedFlag('Ada / มีอาการอันตราย', true, this)" class="pill-btn q10-btn">Ada <span class="text-xs opacity-75">/ มี (เลือกอาการ)</span></button>
+        </div>
+
+        <div id="q10_detail_box" class="hidden mt-3 p-3 bg-red-50/70 rounded-xl border border-red-200">
+          <p class="text-xs font-semibold text-red-700 mb-2">Sila pilih tanda bahaya / โปรดระบุอาการที่พบ:</p>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="toggleChip('q10_signs', 'Sakit dada / เจ็บแน่นหน้าอก', this, true)" class="pill-btn text-xs">Sakit dada / เจ็บแน่นหน้าอก</button>
+            <button type="button" onclick="toggleChip('q10_signs', 'Sesak nafas / หายใจลำบาก', this, true)" class="pill-btn text-xs">Sesak nafas / หายใจลำบาก</button>
+            <button type="button" onclick="toggleChip('q10_signs', 'Hampir pengsan / หน้ามืดจะหมดสติ', this, true)" class="pill-btn text-xs">Hampir pengsan / หน้ามืด</button>
+            <button type="button" onclick="toggleChip('q10_signs', 'Pendarahan tidak berhenti / เลือดออกไม่หยุด', this, true)" class="pill-btn text-xs">Pendarahan / เลือดออกไม่หยุด</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q11 -->
+      <div class="apple-card p-5 sm:p-6">
+        <span class="inline-block text-xs font-bold text-teal-600 mb-0.5">Soalan 11 / ข้อ 11</span>
+        <h3 class="text-base font-semibold text-gray-900">Adakah anda mengalami simptom tambahan ini?</h3>
+        <p class="text-xs text-gray-500 mt-0.5">ท่านมีอาการร่วมทั่วไปเหล่านี้หรือไม่? (เลือกได้หลายข้อ)</p>
+        <div class="flex flex-wrap gap-2 mt-3">
+          <button type="button" onclick="toggleChip('q11_extra', 'Demam panas / ไข้สูง', this)" class="pill-btn text-xs">Demam panas / ไข้สูง</button>
+          <button type="button" onclick="toggleChip('q11_extra', 'Menggigil / หนาวสั่น', this)" class="pill-btn text-xs">Menggigil / หนาวสั่น</button>
+          <button type="button" onclick="toggleChip('q11_extra', 'Sakit kepala / ปวดหัว', this)" class="pill-btn text-xs">Sakit kepala / ปวดหัว</button>
+          <button type="button" onclick="toggleChip('q11_extra', 'Pening / เวียนศีรษะ', this)" class="pill-btn text-xs">Pening / เวียนศีรษะ</button>
+          <button type="button" onclick="toggleChip('q11_extra', 'Loya & Muntah / คลื่นไส้-อาเจียน', this)" class="pill-btn text-xs">Loya &amp; Muntah / อาเจียน</button>
+          <button type="button" onclick="toggleChip('q11_extra', 'Cirit-birit / ท้องเสีย', this)" class="pill-btn text-xs">Cirit-birit / ท้องเสีย</button>
+        </div>
+      </div>
+
+      <!-- Q12 -->
+      <div class="apple-card p-5 sm:p-6">
+        <span class="inline-block text-xs font-bold text-teal-600 mb-0.5">Soalan 12 / ข้อ 12</span>
+        <h3 class="text-base font-semibold text-gray-900">Jika berlaku kemalangan atau kecederaan, di mana dan bagaimanakah ia berlaku?</h3>
+        <p class="text-xs text-gray-500 mt-0.5">หากเกิดอุบัติเหตุหรือบาดเจ็บ เกิดขึ้นที่ไหนและอย่างไร? (เช่น รถชน, ลื่นล้ม, ตกน้ำ, สัตว์กัด)</p>
+        <div class="grid grid-cols-2 gap-2.5 mt-3">
+          <button type="button" onclick="toggleConditional('q12_acc', 'Bukan kemalangan / ไม่ใช่อุบัติเหตุ', false, this, 'active-teal')" class="pill-btn q12_acc-btn">Bukan kemalangan <span class="text-xs opacity-75">/ ไม่ใช่</span></button>
+          <button type="button" onclick="toggleConditional('q12_acc', 'Ya, kemalangan / เกิดอุบัติเหตุ', true, this, 'active-teal')" class="pill-btn q12_acc-btn">Ya, kemalangan <span class="text-xs opacity-75">/ ใช่</span></button>
+        </div>
+        <div id="q12_acc_detail_box" class="hidden mt-3">
+          <input type="text" id="q12_acc_detail" placeholder="Contoh: Kemalangan motosikal di Hat Yai / รถมอเตอร์ไซค์ล้มที่หาดใหญ่" class="apple-input" oninput="syncData()">
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== STAGE 3: Q13 - Q18 ==================== -->
+    <section id="step-3" class="hidden space-y-4 fade-in">
+      <div class="flex items-center justify-between px-1">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-wider text-teal-600">Bahagian 3 • หมวดที่ 3</span>
+          <h2 class="text-lg font-semibold text-gray-900">Alahan, Penyakit & Ubat <span class="text-gray-400 font-normal text-sm">/ แพ้ยาและโรคประจำตัว</span></h2>
+        </div>
+        <span class="text-xs font-medium text-gray-400 bg-white px-3 py-1 rounded-full border border-gray-100">ข้อ 13 - 18</span>
+      </div>
+
+      <!-- Q13: CRITICAL DRUG ALLERGY -->
+      <div class="apple-card p-5 sm:p-6 border-l-4 border-l-red-500">
+        <span class="inline-block text-xs font-bold text-red-600 mb-0.5">Soalan 13 / ข้อ 13 • ALAHAN UBAT (สำคัญสูงสุด)</span>
+        <h3 class="text-base font-semibold text-gray-900">Adakah anda mempunyai alahan (alergi) terhadap ubat-ubatan?</h3>
+        <p class="text-xs text-gray-500 mt-0.5">ท่านมีประวัติการแพ้ยาหรือไม่? (โปรดระบุชื่อยาและอาการแพ้)</p>
+        <div class="grid grid-cols-2 gap-2.5 mt-3">
+          <button type="button" onclick="setDrugAllergy('Tiada / ไม่มีประวัติแพ้ยา', false, this)" class="pill-btn q13-btn">Tiada <span class="text-xs opacity-75">/ ไม่มี</span></button>
+          <button type="button" onclick="setDrugAllergy('Ada / มีประวัติแพ้ยา', true, this)" class="pill-btn q13-btn">Ada <span class="text-xs opacity-75">/ มี (โปรดระบุ)</span></button>
+        </div>
+        <div id="q13_detail_box" class="hidden mt-3">
+          <input type="text" id="q13_detail" placeholder="Nyatakan nama ubat & reaksi (Contoh: Penicillin - ruam / แพ้ยาเพนิซิลลิน - ผื่นขึ้น)" class="apple-input border-red-300 bg-red-50/40" oninput="syncData(); checkCriticalAlerts()">
+        </div>
+      </div>
+
+      <!-- Q14 -->
+      <div class="apple-card p-5 sm:p-6">
+        <span class="inline-block text-xs font-bold text-teal-600 mb-0.5">Soalan 14 / ข้อ 14</span>
+        <h3 class="text-base font-semibold text-gray-900">Adakah anda mempunyai alahan (alergi) terhadap makanan atau bahan lain?</h3>
+        <p class="text-xs text-gray-500 mt-0.5">ท่านมีประวัติแพ้อาหาร หรือแพ้สิ่งอื่นหรือไม่? (เช่น อาหารทะเล, ถั่ว, ยางพารา)</p>
+        <div class="grid grid-cols-2 gap-2.5 mt-3">
+          <button type="button" onclick="toggleConditional('q14_food', 'Tiada / ไม่มี', false, this, 'active-safe')" class="pill-btn q14_food-btn">Tiada <span class="text-xs opacity-75">/ ไม่มี</span></button>
+          <button type="button" onclick="toggleConditional('q14_food', 'Ada / มี', true, this, 'active-teal')" class="pill-btn q14_food-btn">Ada <span class="text-xs opacity-75">/ มี (โปรดระบุ)</span></button>
+        </div>
+        <div id="q14_food_detail_box" class="hidden mt-3">
+          <input type="text" id="q14_detail" placeholder="Contoh: Makanan laut, kacang / อาหารทะเล, ถั่ว" class="apple-input" oninput="syncData()">
+        </div>
+      </div>
+
+      <!-- Q15 -->
+      <div class="apple-card p-5 sm:p-6">
+        <span class="inline-block text-xs font-bold text-teal-600 mb-0.5">Soalan 15 / ข้อ 15</span>
+        <h3 class="text-base font-semibold text-gray-900">Adakah anda mempunyai penyakit kronik?</h3>
+        <p class="text-xs text-gray-500 mt-0.5">ท่านมีโรคประจำตัวหรือไม่? (เลือกได้หลายข้อหรือพิมพ์เพิ่ม)</p>
+        <div class="flex flex-wrap gap-2 mt-3">
+          <button type="button" onclick="toggleChip('q15_chronic', 'Tiada / ไม่มีโรคประจำตัว', this)" class="pill-btn text-xs">Tiada / ไม่มี</button>
+          <button type="button" onclick="toggleChip('q15_chronic', 'Kencing manis / เบาหวาน', this)" class="pill-btn text-xs">Kencing manis / เบาหวาน</button>
+          <button type="button" onclick="toggleChip('q15_chronic', 'Darah tinggi / ความดันสูง', this)" class="pill-btn text-xs">Darah tinggi / ความดันสูง</button>
+          <button type="button" onclick="toggleChip('q15_chronic', 'Sakit jantung / โรคหัวใจ', this)" class="pill-btn text-xs">Sakit jantung / โรคหัวใจ</button>
+          <button type="button" onclick="toggleChip('q15_chronic', 'Asma / หอบหืด', this)" class="pill-btn text-xs">Asma / หอบหืด</button>
+          <button type="button" onclick="toggleChip('q15_chronic', 'Sakit buah pinggang / โรคไต', this)" class="pill-btn text-xs">Buah pinggang / โรคไต</button>
+        </div>
+        <input type="text" id="q15_other" placeholder="Penyakit lain / ระบุโรคประจำตัวอื่นๆ..." class="apple-input mt-3" oninput="syncData()">
+      </div>
+
+      <!-- Q16 -->
+      <div class="apple-card p-5 sm:p-6">
+        <span class="inline-block text-xs font-bold text-teal-600 mb-0.5">Soalan 16 / ข้อ 16</span>
+        <h3 class="text-base font-semibold text-gray-900">Adakah anda mengambil ubat secara berkala, atau baru mengambil ubat sebelum ke sini?</h3>
+        <p class="text-xs text-gray-500 mt-0.5">มียาที่รับประทานเป็นประจำ หรือเพิ่งกินยาแก้ปวด/ยาลดไข้มาก่อนหน้านี้หรือไม่?</p>
+        <div class="grid grid-cols-2 gap-2.5 mt-3">
+          <button type="button" onclick="toggleConditional('q16_med', 'Tiada / ไม่มี', false, this, 'active-safe')" class="pill-btn q16_med-btn">Tiada <span class="text-xs opacity-75">/ ไม่มี</span></button>
+          <button type="button" onclick="toggleConditional('q16_med', 'Ada / มี', true, this, 'active-teal')" class="pill-btn q16_med-btn">Ada <span class="text-xs opacity-75">/ มี (ระบุชื่อยา)</span></button>
+        </div>
+        <div id="q16_med_detail_box" class="hidden mt-3">
+          <input type="text" id="q16_detail" placeholder="Contoh: Paracetamol 500mg (1 jam lalu) / พาราเซตามอล 1 ชม. ที่แล้ว" class="apple-input" oninput="syncData()">
+        </div>
+      </div>
+
+      <!-- Q17 -->
+      <div class="apple-card p-5 sm:p-6">
+        <span class="inline-block text-xs font-bold text-teal-600 mb-0.5">Soalan 17 / ข้อ 17</span>
+        <h3 class="text-base font-semibold text-gray-900">Pernahkah anda menjalani pembedahan atau dimasukkan ke wad hospital dalam tempoh 1 tahun yang lalu?</h3>
+        <p class="text-xs text-gray-500 mt-0.5">ท่านเคยเข้ารับการผ่าตัด หรือนอนโรงพยาบาลในช่วง 1 ปีที่ผ่านมาหรือไม่?</p>
+        <div class="grid grid-cols-2 gap-2.5 mt-3">
+          <button type="button" onclick="toggleConditional('q17_surg', 'Tidak pernah / ไม่เคย', false, this, 'active-safe')" class="pill-btn q17_surg-btn">Tidak pernah <span class="text-xs opacity-75">/ ไม่เคย</span></button>
+          <button type="button" onclick="toggleConditional('q17_surg', 'Pernah / เคย', true, this, 'active-teal')" class="pill-btn q17_surg-btn">Pernah <span class="text-xs opacity-75">/ เคย (ระบุ)</span></button>
+        </div>
+        <div id="q17_surg_detail_box" class="hidden mt-3">
+          <input type="text" id="q17_detail" placeholder="Nyatakan pembedahan atau sebab masuk wad / ระบุสาเหตุการผ่าตัดหรือนอน รพ." class="apple-input" oninput="syncData()">
+        </div>
+      </div>
+
+      <!-- Q18 -->
+      <div class="apple-card p-5 sm:p-6">
+        <span class="inline-block text-xs font-bold text-teal-600 mb-0.5">Soalan 18 / ข้อ 18</span>
+        <h3 class="text-base font-semibold text-gray-900">Untuk wanita: Adakah anda sedang mengandung atau menyusukan bayi?</h3>
+        <p class="text-xs text-gray-500 mt-0.5">สำหรับผู้หญิง: ท่านกำลังตั้งครรภ์ หรืออยู่ในช่วงให้นมบุตรหรือไม่?</p>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-3">
+          <button type="button" onclick="setPill('q18_preg', 'Tidak / ไม่ใช่', this, 'active-safe')" class="pill-btn text-xs q18_preg-btn">Tidak<br><span class="opacity-75">ไม่ใช่</span></button>
+          <button type="button" onclick="setPill('q18_preg', 'Mengandung / ตั้งครรภ์', this, 'active-red')" class="pill-btn text-xs q18_preg-btn">Mengandung<br><span class="opacity-75">ตั้งครรภ์</span></button>
+          <button type="button" onclick="setPill('q18_preg', 'Menyusukan bayi / ให้นมบุตร', this, 'active-teal')" class="pill-btn text-xs q18_preg-btn">Menyusu<br><span class="opacity-75">ให้นมบุตร</span></button>
+          <button type="button" onclick="setPill('q18_preg', 'Tidak berkaitan (Lelaki) / ไม่เกี่ยวข้อง', this, 'active-teal')" class="pill-btn text-xs q18_preg-btn">N/A<br><span class="opacity-75">ไม่เกี่ยวข้อง</span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== STAGE 4: Q19 - Q20 & PDPA ==================== -->
+    <section id="step-4" class="hidden space-y-4 fade-in">
+      <div class="flex items-center justify-between px-1">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-wider text-teal-600">Bahagian 4 • หมวดที่ 4</span>
+          <h2 class="text-lg font-semibold text-gray-900">Faktor Risiko & Pengesahan PDPA <span class="text-gray-400 font-normal text-sm">/ ความเสี่ยงและยืนยัน</span></h2>
+        </div>
+        <span class="text-xs font-medium text-gray-400 bg-white px-3 py-1 rounded-full border border-gray-100">ข้อ 19 - 20</span>
+      </div>
+
+      <!-- Q19 -->
+      <div class="apple-card p-5 sm:p-6">
+        <span class="inline-block text-xs font-bold text-teal-600 mb-0.5">Soalan 19 / ข้อ 19</span>
+        <h3 class="text-base font-semibold text-gray-900">Apakah makanan dan minuman terakhir anda, dan pukul berapakah anda mengambilnya?</h3>
+        <p class="text-xs text-gray-500 mt-0.5">อาหารและเครื่องดื่มมื้อล่าสุดคืออะไร และทานเมื่อเวลาใด? (รวมถึงแอลกอฮอล์ใน 24 ชม.)</p>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-3">
+          <div class="sm:col-span-2">
+            <input type="text" id="q19_food" placeholder="Contoh: Nasi goreng & teh tarik / ข้าวผัดและชาชัก" class="apple-input" oninput="syncData()">
+          </div>
+          <div>
+            <input type="text" id="q19_time" placeholder="Masa / เวลา (เช่น 12:30 น.)" class="apple-input" oninput="syncData()">
+          </div>
+        </div>
+      </div>
+
+      <!-- Q20 -->
+      <div class="apple-card p-5 sm:p-6">
+        <span class="inline-block text-xs font-bold text-teal-600 mb-0.5">Soalan 20 / ข้อ 20</span>
+        <h3 class="text-base font-semibold text-gray-900">Dalam tempoh 14 hari yang lalu, adakah anda mempunyai kontak rapat dengan pesakit berjangkit atau melawat kawasan wabak?</h3>
+        <p class="text-xs text-gray-500 mt-0.5">ใน 14 วันที่ผ่านมา ท่านได้สัมผัสผู้ป่วยติดเชื้อ หรือเดินทางไปพื้นที่เสี่ยงโรคระบาดหรือไม่?</p>
+        <div class="grid grid-cols-2 gap-2.5 mt-3">
+          <button type="button" onclick="toggleConditional('q20_risk', 'Tiada / ไม่มี', false, this, 'active-safe')" class="pill-btn q20_risk-btn">Tiada <span class="text-xs opacity-75">/ ไม่มี</span></button>
+          <button type="button" onclick="toggleConditional('q20_risk', 'Ada / มีประวัติเสี่ยง', true, this, 'active-red')" class="pill-btn q20_risk-btn">Ada <span class="text-xs opacity-75">/ มี (โปรดระบุ)</span></button>
+        </div>
+        <div id="q20_risk_detail_box" class="hidden mt-3">
+          <input type="text" id="q20_detail" placeholder="Nyatakan butiran kontak atau lokasi / ระบุรายละเอียด" class="apple-input" oninput="syncData()">
+        </div>
+      </div>
+
+      <!-- PDPA Consent Card -->
+      <div class="apple-card p-5 sm:p-6 bg-gradient-to-br from-white to-teal-50/40 border border-teal-200/70">
+        <div class="flex items-start gap-3">
+          <input type="checkbox" id="pdpa_consent" checked onchange="syncData()" class="mt-1 w-5 h-5 rounded-md text-teal-600 focus:ring-teal-500 border-gray-300 cursor-pointer">
+          <label for="pdpa_consent" class="cursor-pointer">
+            <span class="block text-sm font-semibold text-gray-900">Pengesahan & Persetujuan PDPA / คำยินยอมเปิดเผยข้อมูลสุขภาพ</span>
+            <p class="text-xs text-gray-600 mt-1 leading-relaxed">
+              Saya mengesahkan bahawa maklumat di atas adalah benar dan bersetuju membenarkan pihak hospital menggunakan maklumat ini untuk tujuan diagnosis, rawatan perubatan, serta urusan tuntutan insurans perjalanan.
+            </p>
+            <p class="text-xs text-gray-500 mt-1 leading-relaxed">
+              ข้าพเจ้าขอยืนยันว่าข้อมูลข้างต้นเป็นความจริง และยินยอมให้โรงพยาบาลใช้ข้อมูลนี้เพื่อการตรวจวินิจฉัย รักษาพยาบาล รวมถึงการจัดทำเอกสารประกอบการเบิกจ่ายประกันการเดินทาง
+            </p>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Navigation Controls -->
+    <div class="mt-8 flex items-center justify-between gap-4">
+      <button type="button" id="prevBtn" onclick="changeStep(-1)" class="hidden px-5 py-3 rounded-2xl text-sm font-medium bg-white border border-gray-200 text-gray-700 hover:bg-gray-50 transition shadow-sm">
+        ← Sebelumnya / ย้อนกลับ
+      </button>
+      <div class="flex-1"></div>
+      <button type="button" id="nextBtn" onclick="changeStep(1)" class="px-6 py-3 rounded-2xl text-sm font-semibold bg-teal-600 hover:bg-teal-700 text-white transition shadow-md shadow-teal-600/20">
+        Seterusnya / ถัดไป →
+      </button>
+      <button type="button" id="finishBtn" onclick="completeAndShowA4()" class="hidden px-6 py-3 rounded-2xl text-sm font-semibold bg-gray-900 hover:bg-black text-white transition shadow-lg flex items-center gap-2">
+        <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+        </svg>
+        <span>Selesai & Cetak Borang A4 / บันทึกและออกเอกสาร</span>
+      </button>
+    </div>
+
+  </main>
+
+  <!-- ==================== PRINTABLE A4 DOCUMENT VIEW ==================== -->
+  <section id="a4PreviewContainer" class="hidden flex-1 py-6 px-3 sm:px-6 overflow-x-auto">
+    
+    <!-- Floating Action Toolbar for A4 View -->
+    <div class="max-w-[210mm] mx-auto mb-4 flex flex-wrap items-center justify-between gap-3 bg-white p-3.5 rounded-2xl shadow-sm border border-gray-200/80 no-print">
+      <div class="flex items-center gap-2.5">
+        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+        <div>
+          <p class="text-xs font-semibold text-gray-900">เอกสารเวชระเบียนพร้อมพิมพ์ (A4 Print-Ready)</p>
+          <p class="text-[11px] text-gray-500">ตรวจสอบข้อมูลสองภาษา (มลายู-ไทย) และสั่งพิมพ์เพื่อให้พยาบาล/แพทย์ลงนามรับรอง</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <button type="button" onclick="toggleViewMode()" class="px-3.5 py-2 rounded-xl text-xs font-medium bg-gray-100 hover:bg-gray-200 text-gray-700 transition">
+          ← กลับไปแก้ไขข้อมูล
+        </button>
+        <button type="button" onclick="window.print()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-teal-600 hover:bg-teal-700 text-white transition shadow-sm flex items-center gap-1.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+          </svg>
+          <span>พิมพ์เอกสาร / Save PDF (A4)</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- ACTUAL A4 PAPER SHEET -->
+    <div class="a4-sheet">
+      <!-- 1. Hospital Header -->
+      <div class="flex justify-between items-center border-b-2 border-black pb-2 mb-2">
+        <div class="flex items-center gap-2.5">
+          <div class="w-10 h-10 border border-gray-800 rounded flex items-center justify-center font-bold text-base">
+            +
+          </div>
+          <div>
+            <div id="a4_hospital_name" class="font-bold text-sm text-black">โรงพยาบาลหาดใหญ่ (Hat Yai Hospital)</div>
+            <div class="text-[10px] text-gray-600">ฝ่ายการพยาบาลและเวชระเบียนผู้ป่วยนอก / Outpatient &amp; Emergency Triage Unit</div>
+          </div>
+        </div>
+        <div class="text-right">
+          <div class="font-bold text-[13px] text-black">แบบฟอร์มคัดกรองและซักประวัติผู้ป่วยนักท่องเที่ยว (มลายู - ไทย)</div>
+          <div class="font-bold text-[11px] text-gray-800">BORANG SARINGAN &amp; SEJARAH PERUBATAN PELANCONG (MELAYU - THAI)</div>
+        </div>
+      </div>
+
+      <!-- Meta Bar -->
+      <div class="flex justify-between items-center bg-gray-100 border border-gray-400 px-2.5 py-1.5 mb-2 text-[11px]">
+        <div><strong>วันที่ / Tarikh:</strong> <span id="a4_date">05/12/2026</span></div>
+        <div><strong>เวลา / Masa:</strong> <span id="a4_time">03:24</span> น.</div>
+        <div><strong>HN:</strong> _____________________</div>
+        <div>
+          <strong>Triage:</strong> 
+          <span id="a4_triage_red" class="ml-1">[ ] แดง (วิกฤต)</span>
+          <span id="a4_triage_yellow" class="ml-1">[ ] เหลือง (เร่งด่วน)</span>
+          <span id="a4_triage_green" class="ml-1">[✓] เขียว (ทั่วไป)</span>
+        </div>
+      </div>
+
+      <!-- 2. Critical Safety Alert Box -->
+      <div id="a4_alert_box" class="border-2 border-red-600 bg-red-50/60 px-2.5 py-1.5 mb-2">
+        <div class="font-bold text-red-700 text-[11px] mb-0.5">[ ! ] ข้อมูลสำคัญทางการแพทย์ / MAKLUMAT KRITIKAL PERUBATAN</div>
+        <div class="grid grid-cols-2 gap-x-4 gap-y-0.5 text-[10.5px]">
+          <div><strong>13. แพ้ยา (Alahan Ubat):</strong> <span id="a4_crit_drug" class="font-semibold">ไม่มี / Tiada</span></div>
+          <div><strong>14. แพ้อาหาร (Alahan Makanan):</strong> <span id="a4_crit_food" class="font-semibold">ไม่มี / Tiada</span></div>
+          <div><strong>15. โรคประจำตัว (Penyakit Kronik):</strong> <span id="a4_crit_chronic" class="font-semibold">ไม่มี / Tiada</span></div>
+          <div><strong>10. สัญญาณอันตราย (Tanda Bahaya):</strong> <span id="a4_crit_danger" class="font-semibold">ไม่มี / Tiada</span></div>
+        </div>
+      </div>
+
+      <!-- 3. Full 20 Questions Bilingual Table -->
+      <table class="w-full border-collapse border border-gray-600 mb-2 text-[10.5px]">
+        <thead>
+          <tr class="bg-gray-200">
+            <th class="border border-gray-600 px-1.5 py-1 text-left w-[15%]">หมวด / Kategori</th>
+            <th class="border border-gray-600 px-1.5 py-1 text-left w-[45%]">คำถามคัดกรอง 20 ข้อ (ไทย / Bahasa Melayu)</th>
+            <th class="border border-gray-600 px-1.5 py-1 text-left w-[40%]">ข้อมูลที่ผู้ป่วยบันทึก (Patient's Response)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Category 1 -->
+          <tr>
+            <td class="border border-gray-600 px-1.5 py-1 font-bold bg-gray-50 align-top" rowspan="6">1. ข้อมูลผู้ป่วย<br><span class="font-normal italic text-[9.5px]">Maklumat Pesakit</span></td>
+            <td class="border border-gray-600 px-1.5 py-0.5">1. ชื่อ-สกุล / เพศ <span class="italic text-gray-600">(Nama Penuh / Jantina)</span></td>
+            <td class="border border-gray-600 px-1.5 py-0.5 font-semibold text-blue-950" id="a4_q1">-</td>
+          </tr>
+          <tr>
+            <td class="border border-gray-600 px-1.5 py-0.5">2. วันเดือนปีเกิด / อายุ <span class="italic text-gray-600">(Tarikh Lahir / Umur)</span></td>
+            <td class="border border-gray-600 px-1.5 py-0.5 font-semibold text-blue-950" id="a4_q2">-</td>
+          </tr>
+          <tr>
+            <td class="border border-gray-600 px-1.5 py-0.5">3. เลขหนังสือเดินทาง / สัญชาติ <span class="italic text-gray-600">(No. Pasport / Warganegara)</span></td>
+            <td class="border border-gray-600 px-1.5 py-0.5 font-semibold text-blue-950" id="a4_q3">-</td>
+          </tr>
+          <tr>
+            <td class="border border-gray-600 px-1.5 py-0.5">4. เบอร์โทรในไทย / WhatsApp <span class="italic text-gray-600">(No. Telefon)</span></td>
+            <td class="border border-gray-600 px-1.5 py-0.5 font-semibold text-blue-950" id="a4_q4">-</td>
+          </tr>
+          <tr>
+            <td class="border border-gray-600 px-1.5 py-0.5">5. ผู้ติดต่อฉุกเฉิน <span class="italic text-gray-600">(Waris Kecemasan)</span></td>
+            <td class="border border-gray-600 px-1.5 py-0.5 font-semibold text-blue-950" id="a4_q5">-</td>
+          </tr>
+          <tr>
+            <td class="border border-gray-600 px-1.5 py-0.5">6. ประกันการเดินทาง <span class="italic text-gray-600">(Insurans Perjalanan)</span></td>
+            <td class="border border-gray-600 px-1.5 py-0.5 font-semibold text-blue-950" id="a4_q6">-</td>
+          </tr>
+
+          <!-- Category 2 -->
+          <tr>
+            <td class="border border-gray-600 px-1.5 py-1 font-bold bg-gray-50 align-top" rowspan="6">2. อาการปัจจุบัน<br><span class="font-normal italic text-[9.5px]">Aduan Utama</span></td>
+            <td class="border border-gray-600 px-1.5 py-0.5">7. อาการสำคัญที่มา รพ. <span class="italic text-gray-600">(Simptom Utama)</span></td>
+            <td class="border border-gray-600 px-1.5 py-0.5 font-semibold text-blue-950" id="a4_q7">-</td>
+          </tr>
+          <tr>
+            <td class="border border-gray-600 px-1.5 py-0.5">8. ระยะเวลาที่เป็น <span class="italic text-gray-600">(Tempoh Simptom)</span></td>
+            <td class="border border-gray-600 px-1.5 py-0.5 font-semibold text-blue-950" id="a4_q8">-</td>
+          </tr>
+          <tr>
+            <td class="border border-gray-600 px-1.5 py-0.5">9. ระดับความเจ็บปวด 0-10 <span class="italic text-gray-600">(Tahap Kesakitan)</span></td>
+            <td class="border border-gray-600 px-1.5 py-0.5 font-semibold text-blue-950" id="a4_q9">0 / 10</td>
+          </tr>
+          <tr>
+            <td class="border border-gray-600 px-1.5 py-0.5">10. สัญญาณอันตราย <span class="italic text-gray-600">(Tanda Bahaya)</span></td>
+            <td class="border border-gray-600 px-1.5 py-0.5 font-semibold text-blue-950" id="a4_q10">-</td>
+          </tr>
+          <tr>
+            <td class="border border-gray-600 px-1.5 py-0.5">11. อาการร่วมอื่นๆ <span class="italic text-gray-600">(Simptom Tambahan)</span></td>
+            <td class="border border-gray-600 px-1.5 py-0.5 font-semibold text-blue-950" id="a4_q11">-</td>
+          </tr>
+          <tr>
+            <td class="border border-gray-600 px-1.5 py-0.5">12. รายละเอียดอุบัติเหตุ <span class="italic text-gray-600">(Butiran Kemalangan)</span></td>
+            <td class="border border-gray-600 px-1.5 py-0.5 font-semibold text-blue-950" id="a4_q12">-</td>
+          </tr>
+
+          <!-- Category 3 -->
+          <tr>
+            <td class="border border-gray-600 px-1.5 py-1 font-bold bg-gray-50 align-top" rowspan="6">3. ประวัติสุขภาพ<br><span class="font-normal italic text-[9.5px]">Sejarah Kesihatan</span></td>
+            <td class="border border-gray-600 px-1.5 py-0.5">13. ประวัติแพ้ยา <span class="italic text-gray-600">(Alahan Ubat)</span></td>
+            <td class="border border-gray-600 px-1.5 py-0.5 font-semibold text-blue-950" id="a4_q13">-</td>
+          </tr>
+          <tr>
+            <td class="border border-gray-600 px-1.5 py-0.5">14. ประวัติแพ้อาหาร/อื่นๆ <span class="italic text-gray-600">(Alahan Makanan/Lain)</span></td>
+            <td class="border border-gray-600 px-1.5 py-0.5 font-semibold text-blue-950" id="a4_q14">-</td>
+          </tr>
+          <tr>
+            <td class="border border-gray-600 px-1.5 py-0.5">15. โรคประจำตัว <span class="italic text-gray-600">(Penyakit Kronik)</span></td>
+            <td class="border border-gray-600 px-1.5 py-0.5 font-semibold text-blue-950" id="a4_q15">-</td>
+          </tr>
+          <tr>
+            <td class="border border-gray-600 px-1.5 py-0.5">16. ยาประจำ / ยาที่เพิ่งกิน <span class="italic text-gray-600">(Ubat Berkala/Diambil)</span></td>
+            <td class="border border-gray-600 px-1.5 py-0.5 font-semibold text-blue-950" id="a4_q16">-</td>
+          </tr>
+          <tr>
+            <td class="border border-gray-600 px-1.5 py-0.5">17. ประวัติผ่าตัด/นอน รพ. ใน 1 ปี <span class="italic text-gray-600">(Pembedahan/Wad)</span></td>
+            <td class="border border-gray-600 px-1.5 py-0.5 font-semibold text-blue-950" id="a4_q17">-</td>
+          </tr>
+          <tr>
+            <td class="border border-gray-600 px-1.5 py-0.5">18. ตั้งครรภ์ / ให้นมบุตร <span class="italic text-gray-600">(Mengandung / Menyusu)</span></td>
+            <td class="border border-gray-600 px-1.5 py-0.5 font-semibold text-blue-950" id="a4_q18">-</td>
+          </tr>
+
+          <!-- Category 4 -->
+          <tr>
+            <td class="border border-gray-600 px-1.5 py-1 font-bold bg-gray-50 align-top" rowspan="2">4. ความเสี่ยง<br><span class="font-normal italic text-[9.5px]">Faktor Risiko</span></td>
+            <td class="border border-gray-600 px-1.5 py-0.5">19. อาหาร/เครื่องดื่มมื้อล่าสุด <span class="italic text-gray-600">(Makanan Terakhir)</span></td>
+            <td class="border border-gray-600 px-1.5 py-0.5 font-semibold text-blue-950" id="a4_q19">-</td>
+          </tr>
+          <tr>
+            <td class="border border-gray-600 px-1.5 py-0.5">20. สัมผัสโรค/พื้นที่เสี่ยง 14 วัน <span class="italic text-gray-600">(Kontak Rapat/Wabak)</span></td>
+            <td class="border border-gray-600 px-1.5 py-0.5 font-semibold text-blue-950" id="a4_q20">-</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- 4. PDPA Consent -->
+      <div class="border border-gray-500 bg-gray-50 px-2.5 py-1.5 mb-2 text-[9.5px]">
+        <strong>คำยินยอมเปิดเผยข้อมูลสุขภาพ (PDPA Consent):</strong> ข้าพเจ้าขอยืนยันว่าข้อมูลข้างต้นเป็นความจริง และยินยอมให้โรงพยาบาลใช้ข้อมูลนี้เพื่อการรักษาพยาบาลและจัดทำเอกสารเคลมประกันการเดินทาง / <span class="italic">Saya mengesahkan bahawa maklumat di atas adalah benar dan bersetuju membenarkan pihak hospital menggunakan maklumat ini untuk tujuan rawatan perubatan serta tuntutan insurans perjalanan.</span>
+        <div class="mt-2 flex justify-between items-end">
+          <span>สถานะความยินยอม: <strong id="a4_pdpa_status">[✓] ยินยอม (Agreed)</strong></span>
+          <span>ลงชื่อผู้ป่วย / ผู้ให้ข้อมูล <span class="italic">(Tandatangan Pesakit)</span>: ____________________________________</span>
+        </div>
+      </div>
+
+      <!-- 5. Medical Certification Signatures -->
+      <table class="w-full border-collapse border border-black text-[10px]">
+        <tr>
+          <td class="w-1/2 border border-black p-2 align-top">
+            <div class="font-bold text-[10.5px] mb-1">สำหรับพยาบาลคัดกรอง (Triage Nurse Verification)</div>
+            <div><strong>Vital Signs:</strong> BP: _____/_____ mmHg | PR: ____ /m | RR: ____ /m</div>
+            <div class="mt-0.5">Temp: _____ °C | SpO2: _____ % | BW: _____ kg</div>
+            <div class="mt-4 text-center">
+              ลงชื่อ <span class="italic">(Tandatangan)</span>: ___________________________________<br>
+              (_________________________________________________)<br>
+              พยาบาลวิชาชีพ / Registered Nurse | เลขที่ใบประกอบฯ: ______________
+            </div>
+          </td>
+          <td class="w-1/2 border border-black p-2 align-top">
+            <div class="font-bold text-[10.5px] mb-1">สำหรับแพทย์ผู้ตรวจรักษา (Attending Physician Certification)</div>
+            <div><strong>การวินิจฉัยเบื้องต้น (Provisional Diagnosis / ICD-10):</strong></div>
+            <div class="border-b border-dotted border-gray-500 h-4 mt-0.5"></div>
+            <div class="mt-4 text-center">
+              ลงชื่อ <span class="italic">(Tandatangan)</span>: ___________________________________<br>
+              (_________________________________________________)<br>
+              แพทย์ผู้ตรวจรักษา / Attending Physician | เลขที่ใบประกอบฯ: ______________
+            </div>
+          </td>
+        </tr>
+      </table>
+
+      <div class="mt-1.5 flex justify-between text-[9px] text-gray-500">
+        <span>ระบบคัดกรองและซักประวัติผู้ป่วยนักท่องเที่ยวสองภาษา (มลายู-ไทย) • Standard Medical Triage Form</span>
+        <span>Document ID: MY-TH-2026-001</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- JavaScript Logic for Interactive Steps, Alerts & Real-Time A4 Binding -->
+  <script>
+    let currentStep = 1;
+    let isA4Mode = false;
+
+    // Centralized State Object for all 20 Questions
+    const formState = {
+      q1_gender: '',
+      q6_ins: '',
+      q7_symptom: [],
+      q10_flag: false,
+      q10_signs: [],
+      q11_extra: [],
+      q12_acc: '',
+      q13_allergy: false,
+      q14_food: '',
+      q15_chronic: [],
+      q16_med: '',
+      q17_surg: '',
+      q18_preg: '',
+      q20_risk: ''
+    };
+
+    // Initialize Date/Time on A4 Sheet
+    window.onload = function() {
+      const now = new Date();
+      const dateStr = now.toLocaleDateString('en-GB');
+      const timeStr = now.toTimeString().slice(0, 5);
+      document.getElementById('a4_date').textContent = dateStr;
+      document.getElementById('a4_time').textContent = timeStr;
+      syncData();
+    };
+
+    // Step Navigation
+    function goToStep(step) {
+      if (isA4Mode) toggleViewMode();
+      currentStep = step;
+
+      for (let i = 1; i <= 4; i++) {
+        const sec = document.getElementById(`step-${i}`);
+        const bar = document.getElementById(`prog-bar-${i}`);
+        const lbl = document.getElementById(`prog-label-${i}`);
+
+        if (i === step) {
+          sec.classList.remove('hidden');
+        } else {
+          sec.classList.add('hidden');
+        }
+
+        if (i <= step) {
+          bar.classList.remove('bg-gray-200');
+          bar.classList.add('bg-teal-600');
+          lbl.classList.remove('text-gray-400', 'font-medium');
+          lbl.classList.add('text-teal-700', 'font-semibold');
+        } else {
+          bar.classList.remove('bg-teal-600');
+          bar.classList.add('bg-gray-200');
+          lbl.classList.remove('text-teal-700', 'font-semibold');
+          lbl.classList.add('text-gray-400', 'font-medium');
+        }
+      }
+
+      // Update Bottom Buttons
+      document.getElementById('prevBtn').classList.toggle('hidden', step === 1);
+      document.getElementById('nextBtn').classList.toggle('hidden', step === 4);
+      document.getElementById('finishBtn').classList.toggle('hidden', step !== 4);
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function changeStep(delta) {
+      const target = currentStep + delta;
+      if (target >= 1 && target <= 4) {
+        goToStep(target);
+      }
+    }
+
+    // Single Pill Selection
+    function setPill(key, value, btnEl, activeClass) {
+      formState[key] = value;
+      document.querySelectorAll(`.${key}-btn`).forEach(b => {
+        b.classList.remove('active-teal', 'active-red', 'active-safe');
+      });
+      btnEl.classList.add(activeClass);
+      syncData();
+    }
+
+    // Conditional Yes/No Pill with Detail Input Box
+    function toggleConditional(key, value, showDetail, btnEl, activeClass) {
+      formState[key] = value;
+      document.querySelectorAll(`.${key}-btn`).forEach(b => {
+        b.classList.remove('active-teal', 'active-red', 'active-safe');
+      });
+      btnEl.classList.add(activeClass);
+
+      const box = document.getElementById(`${key}_detail_box`);
+      if (box) {
+        box.classList.toggle('hidden', !showDetail);
+      }
+      syncData();
+    }
+
+    // Multi-Select Chips
+    function toggleChip(key, value, btnEl, isDanger = false) {
+      const idx = formState[key].indexOf(value);
+      const activeCls = isDanger ? 'active-red' : 'active-teal';
+
+      if (idx > -1) {
+        formState[key].splice(idx, 1);
+        btnEl.classList.remove(activeCls);
+      } else {
+        formState[key].push(value);
+        btnEl.classList.add(activeCls);
+      }
+      syncData();
+      checkCriticalAlerts();
+    }
+
+    // Quick Duration Helper (Q8)
+    function setQuickDuration(val, btnEl) {
+      document.querySelectorAll('.q8-btn').forEach(b => b.classList.remove('active-teal'));
+      btnEl.classList.add('active-teal');
+      document.getElementById('q8_duration').value = val;
+      syncData();
+    }
+
+    // Pain Score Slider (Q9)
+    function updatePainScore(val) {
+      const badge = document.getElementById('painBadge');
+      badge.textContent = val;
+      badge.className = 'w-12 h-12 rounded-2xl border flex flex-col items-center justify-center font-bold text-lg transition-colors ';
+
+      if (val <= 3) {
+        badge.className += 'bg-emerald-50 border-emerald-200 text-emerald-700';
+      } else if (val <= 6) {
+        badge.className += 'bg-amber-50 border-amber-200 text-amber-700';
+      } else {
+        badge.className += 'bg-red-50 border-red-200 text-red-600';
+      }
+      syncData();
+      checkCriticalAlerts();
+    }
+
+    // Red Flag Handler (Q10)
+    function setRedFlag(label, isDanger, btnEl) {
+      formState.q10_flag = isDanger;
+      document.querySelectorAll('.q10-btn').forEach(b => b.classList.remove('active-safe', 'active-red'));
+      btnEl.classList.add(isDanger ? 'active-red' : 'active-safe');
+      document.getElementById('q10_detail_box').classList.toggle('hidden', !isDanger);
+      if (!isDanger) formState.q10_signs = [];
+      syncData();
+      checkCriticalAlerts();
+    }
+
+    // Drug Allergy Handler (Q13)
+    function setDrugAllergy(label, hasAllergy, btnEl) {
+      formState.q13_allergy = hasAllergy;
+      document.querySelectorAll('.q13-btn').forEach(b => b.classList.remove('active-safe', 'active-red'));
+      btnEl.classList.add(hasAllergy ? 'active-red' : 'active-safe');
+      document.getElementById('q13_detail_box').classList.toggle('hidden', !hasAllergy);
+      syncData();
+      checkCriticalAlerts();
+    }
+
+    // Calculate Age from DOB (Q2)
+    function calculateAge() {
+      const dobVal = document.getElementById('q2_dob').value;
+      if (dobVal) {
+        const dob = new Date(dobVal);
+        const diff = Date.now() - dob.getTime();
+        const ageDate = new Date(diff);
+        const age = Math.abs(ageDate.getUTCFullYear() - 1970);
+        document.getElementById('q2_age').value = age;
+      }
+      syncData();
+    }
+
+    // Check Critical Medical Alerts (Top Banner & A4 Triage Level)
+    function checkCriticalAlerts() {
+      const painVal = parseInt(document.getElementById('q9_pain').value || '0', 10);
+      const hasDanger = formState.q10_flag;
+      const hasDrugAllergy = formState.q13_allergy;
+
+      const banner = document.getElementById('criticalBanner');
+      const bannerText = document.getElementById('criticalBannerText');
+
+      let alerts = [];
+      if (hasDanger) alerts.push('พบสัญญาณอันตราย (Tanda Bahaya / Red Triage)');
+      if (hasDrugAllergy) {
+        const drugName = document.getElementById('q13_detail').value.trim();
+        alerts.push(`มีประวัติแพ้ยา (Alahan Ubat${drugName ? ': ' + drugName : ''})`);
+      }
+      if (painVal >= 8) alerts.push(`ปวดรุนแรงระดับ ${painVal}/10`);
+
+      if (alerts.length > 0) {
+        banner.classList.remove('hidden');
+        bannerText.textContent = 'แจ้งเตือนคัดกรองสำคัญ: ' + alerts.join(' • ');
+      } else {
+        banner.classList.add('hidden');
+      }
+    }
+
+    // Sync All 20 Questions to Printable A4 Sheet
+    function syncData() {
+      // Hospital Name
+      document.getElementById('a4_hospital_name').textContent = document.getElementById('hospitalSelect').value;
+
+      // Q1
+      const name = document.getElementById('q1_name').value.trim();
+      document.getElementById('a4_q1').textContent = [name, formState.q1_gender].filter(Boolean).join(' • ') || '-';
+
+      // Q2
+      const dob = document.getElementById('q2_dob').value;
+      const age = document.getElementById('q2_age').value;
+      document.getElementById('a4_q2').textContent = (dob || age) ? `${dob || '-'} (อายุ ${age || '-'} ปี)` : '-';
+
+      // Q3
+      const pass = document.getElementById('q3_passport').value.trim().toUpperCase();
+      const nat = document.getElementById('q3_nationality').value.trim();
+      document.getElementById('a4_q3').textContent = pass ? `${pass} • ${nat}` : nat;
+
+      // Q4
+      document.getElementById('a4_q4').textContent = document.getElementById('q4_phone').value.trim() || '-';
+
+      // Q5
+      const emName = document.getElementById('q5_em_name').value.trim();
+      const emPhone = document.getElementById('q5_em_phone').value.trim();
+      document.getElementById('a4_q5').textContent = [emName, emPhone].filter(Boolean).join(' • ') || '-';
+
+      // Q6
+      const insComp = document.getElementById('q6_ins_company').value.trim();
+      document.getElementById('a4_q6').textContent = formState.q6_ins ? `${formState.q6_ins}${insComp ? ' (' + insComp + ')' : ''}` : '-';
+
+      // Q7
+      const q7Other = document.getElementById('q7_other').value.trim();
+      const q7All = [...formState.q7_symptom, q7Other].filter(Boolean).join(', ');
+      document.getElementById('a4_q7').textContent = q7All || '-';
+
+      // Q8
+      document.getElementById('a4_q8').textContent = document.getElementById('q8_duration').value.trim() || '-';
+
+      // Q9
+      const pain = parseInt(document.getElementById('q9_pain').value || '0', 10);
+      document.getElementById('a4_q9').textContent = `${pain} / 10`;
+
+      // Q10 (Danger Signs)
+      const dangerText = formState.q10_flag
+        ? `มี / Ada (${formState.q10_signs.join(', ') || 'ระบุอาการอันตราย'})`
+        : 'ไม่มี / Tiada';
+      const a4Q10 = document.getElementById('a4_q10');
+      const a4CritDanger = document.getElementById('a4_crit_danger');
+      a4Q10.textContent = dangerText;
+      a4CritDanger.textContent = dangerText;
+      if (formState.q10_flag) {
+        a4Q10.classList.add('text-red-600', 'font-bold');
+        a4CritDanger.classList.add('text-red-700', 'underline');
+      } else {
+        a4Q10.classList.remove('text-red-600', 'font-bold');
+        a4CritDanger.classList.remove('text-red-700', 'underline');
+      }
+
+      // Q11
+      document.getElementById('a4_q11').textContent = formState.q11_extra.join(', ') || 'ไม่มี / Tiada';
+
+      // Q12
+      const accDetail = document.getElementById('q12_acc_detail').value.trim();
+      document.getElementById('a4_q12').textContent = formState.q12_acc ? `${formState.q12_acc}${accDetail ? ': ' + accDetail : ''}` : 'ไม่ใช่อุบัติเหตุ / Bukan kemalangan';
+
+      // Q13 (Drug Allergy)
+      const drugDetail = document.getElementById('q13_detail').value.trim();
+      const drugText = formState.q13_allergy ? `มี / Ada: ${drugDetail || 'ระบุชื่อยา'}` : 'ไม่มี / Tiada';
+      const a4Q13 = document.getElementById('a4_q13');
+      const a4CritDrug = document.getElementById('a4_crit_drug');
+      a4Q13.textContent = drugText;
+      a4CritDrug.textContent = drugText;
+      if (formState.q13_allergy) {
+        a4Q13.classList.add('text-red-600', 'font-bold');
+        a4CritDrug.classList.add('text-red-700', 'underline');
+      } else {
+        a4Q13.classList.remove('text-red-600', 'font-bold');
+        a4CritDrug.classList.remove('text-red-700', 'underline');
+      }
+
+      // Q14 (Food Allergy)
+      const foodDetail = document.getElementById('q14_detail').value.trim();
+      const foodText = formState.q14_food === 'Ada / มี' ? `มี / Ada: ${foodDetail}` : 'ไม่มี / Tiada';
+      document.getElementById('a4_q14').textContent = foodText;
+      document.getElementById('a4_crit_food').textContent = foodText;
+
+      // Q15 (Chronic Disease)
+      const q15Other = document.getElementById('q15_other').value.trim();
+      const q15All = [...formState.q15_chronic, q15Other].filter(Boolean).join(', ') || 'ไม่มี / Tiada';
+      document.getElementById('a4_q15').textContent = q15All;
+      document.getElementById('a4_crit_chronic').textContent = q15All;
+
+      // Q16
+      const medDetail = document.getElementById('q16_detail').value.trim();
+      document.getElementById('a4_q16').textContent = formState.q16_med === 'Ada / มี' ? `มี / Ada: ${medDetail}` : 'ไม่มี / Tiada';
+
+      // Q17
+      const surgDetail = document.getElementById('q17_detail').value.trim();
+      document.getElementById('a4_q17').textContent = formState.q17_surg === 'Pernah / เคย' ? `เคย / Pernah: ${surgDetail}` : 'ไม่เคย / Tidak pernah';
+
+      // Q18
+      document.getElementById('a4_q18').textContent = formState.q18_preg || 'ไม่เกี่ยวข้อง / N/A';
+
+      // Q19
+      const f19 = document.getElementById('q19_food').value.trim();
+      const t19 = document.getElementById('q19_time').value.trim();
+      document.getElementById('a4_q19').textContent = (f19 || t19) ? `${f19} (เวลา/Masa: ${t19})` : '-';
+
+      // Q20
+      const riskDetail = document.getElementById('q20_detail').value.trim();
+      document.getElementById('a4_q20').textContent = formState.q20_risk === 'Ada / มีประวัติเสี่ยง' ? `มี / Ada: ${riskDetail}` : 'ไม่มี / Tiada';
+
+      // PDPA Consent
+      const consented = document.getElementById('pdpa_consent').checked;
+      document.getElementById('a4_pdpa_status').textContent = consented ? '[✓] ยินยอม (Agreed)' : '[ ] ยังไม่ยินยอม (Not Agreed)';
+
+      // Auto Triage Badge on A4
+      const tRed = document.getElementById('a4_triage_red');
+      const tYellow = document.getElementById('a4_triage_yellow');
+      const tGreen = document.getElementById('a4_triage_green');
+
+      if (formState.q10_flag || pain >= 8) {
+        tRed.innerHTML = '<strong class="text-red-700">[✓] แดง (วิกฤต)</strong>';
+        tYellow.textContent = '[ ] เหลือง (เร่งด่วน)';
+        tGreen.textContent = '[ ] เขียว (ทั่วไป)';
+      } else if (pain >= 5 || formState.q13_allergy) {
+        tRed.textContent = '[ ] แดง (วิกฤต)';
+        tYellow.innerHTML = '<strong class="text-amber-700">[✓] เหลือง (เร่งด่วน)</strong>';
+        tGreen.textContent = '[ ] เขียว (ทั่วไป)';
+      } else {
+        tRed.textContent = '[ ] แดง (วิกฤต)';
+        tYellow.textContent = '[ ] เหลือง (เร่งด่วน)';
+        tGreen.innerHTML = '<strong class="text-emerald-700">[✓] เขียว (ทั่วไป)</strong>';
+      }
+    }
+
+    // Switch between Interactive Form & A4 Print Preview
+    function toggleViewMode() {
+      syncData();
+      isA4Mode = !isA4Mode;
+      const formContainer = document.getElementById('formContainer');
+      const a4Container = document.getElementById('a4PreviewContainer');
+      const toggleLabel = document.getElementById('toggleViewLabel');
+
+      if (isA4Mode) {
+        formContainer.classList.add('hidden');
+        a4Container.classList.remove('hidden');
+        toggleLabel.textContent = 'กลับหน้าซักประวัติ';
+      } else {
+        a4Container.classList.add('hidden');
+        formContainer.classList.remove('hidden');
+        toggleLabel.textContent = 'ดูใบซักประวัติ A4';
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function completeAndShowA4() {
+      syncData();
+      if (!isA4Mode) toggleViewMode();
+    }
+
+    // One-Click Realistic Malaysian Tourist Demo Data
+    function fillDemoData() {
+      document.getElementById('q1_name').value = 'Nurul Aina Binti Zulkifli';
+      setPill('q1_gender', 'Perempuan / หญิง', document.querySelectorAll('.q1_gender-btn')[1], 'active-teal');
+      
+      document.getElementById('q2_dob').value = '1994-08-17';
+      calculateAge();
+
+      document.getElementById('q3_passport').value = 'A58923410';
+      document.getElementById('q3_nationality').value = 'Malaysia (มาเลเซีย)';
+      document.getElementById('q4_phone').value = '+60 17-889 4521 (WhatsApp)';
+      document.getElementById('q5_em_name').value = 'Zulkifli Bin Hassan (บิดา)';
+      document.getElementById('q5_em_phone').value = '+60 12-441 9082';
+
+      toggleConditional('q6_ins', 'Ada / มี', true, document.querySelectorAll('.q6_ins-btn')[1], 'active-teal');
+      document.getElementById('q6_ins_company').value = 'Etiqa Travel Insurance (Policy #ETQ-99281)';
+
+      // Q7-Q12
+      formState.q7_symptom = ['Sakit perut / ปวดท้อง', 'Cirit-birit / ท้องเสีย'];
+      document.getElementById('q7_other').value = 'ปวดบิดท้องส่วนบนหลังทานอาหารทะเล';
+      document.getElementById('q8_duration').value = '6 Jam yang lalu / 6 ชั่วโมงที่แล้ว';
+      document.getElementById('q9_pain').value = 6;
+      updatePainScore(6);
+
+      setRedFlag('Tiada / ไม่มี', false, document.querySelectorAll('.q10-btn')[0]);
+      formState.q11_extra = ['Loya & Muntah / คลื่นไส้-อาเจียน', 'Demam panas / ไข้สูง'];
+      toggleConditional('q12_acc', 'Bukan kemalangan / ไม่ใช่อุบัติเหตุ', false, document.querySelectorAll('.q12_acc-btn')[0], 'active-teal');
+
+      // Q13-Q18 (Trigger Drug Allergy alert for clinical demonstration)
+      setDrugAllergy('Ada / มีประวัติแพ้ยา', true, document.querySelectorAll('.q13-btn')[1]);
+      document.getElementById('q13_detail').value = 'Penicillin & Ibuprofen (ผื่นลมพิษและตาบวม)';
+
+      toggleConditional('q14_food', 'Tiada / ไม่มี', false, document.querySelectorAll('.q14_food-btn')[0], 'active-safe');
+      formState.q15_chronic = ['Asma / หอบหืด'];
+      document.getElementById('q15_other').value = '';
+
+      toggleConditional('q16_med', 'Ada / มี', true, document.querySelectorAll('.q16_med-btn')[1], 'active-teal');
+      document.getElementById('q16_detail').value = 'Paracetamol 500mg (ทานเมื่อ 2 ชม. ที่แล้ว)';
+
+      toggleConditional('q17_surg', 'Tidak pernah / ไม่เคย', false, document.querySelectorAll('.q17_surg-btn')[0], 'active-safe');
+      setPill('q18_preg', 'Tidak / ไม่ใช่', document.querySelectorAll('.q18_preg-btn')[0], 'active-safe');
+
+      // Q19-Q20
+      document.getElementById('q19_food').value = 'Tom Yam Seafood & Nasi Putih (ต้มยำทะเลและข้าวสวย)';
+      document.getElementById('q19_time').value = '20:30 น.';
+      toggleConditional('q20_risk', 'Tiada / ไม่มี', false, document.querySelectorAll('.q20_risk-btn')[0], 'active-safe');
+
+      syncData();
+      checkCriticalAlerts();
+    }
+  </script>
+</body>
+</html>
